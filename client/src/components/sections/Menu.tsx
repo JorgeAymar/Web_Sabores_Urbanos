@@ -47,9 +47,9 @@ export function Menu() {
 
   const getIcon = (tag: string) => {
     switch (tag) {
-      case "vegetarian": return <Leaf className="w-4 h-4 text-green-600" />;
-      case "spicy": return <Flame className="w-4 h-4 text-red-500" />;
-      case "gluten-free": return <WheatOff className="w-4 h-4 text-amber-600" />;
+      case "vegetarian": return <span title="Vegetariano"><Leaf className="w-4 h-4 text-green-600" /></span>;
+      case "spicy": return <span title="Picante"><Flame className="w-4 h-4 text-red-500" /></span>;
+      case "gluten-free": return <span title="Sin Gluten"><WheatOff className="w-4 h-4 text-amber-600" /></span>;
       default: return null;
     }
   };
@@ -117,7 +117,7 @@ export function Menu() {
                            </span>
                            <div className="flex gap-2">
                              {menuItems.find(i => i.category === category && i.featured)?.tags?.map(tag => (
-                               <div key={tag} className="p-2 bg-muted rounded-full" title={tag}>
+                               <div key={tag} className="p-2 bg-muted rounded-full">
                                   {getIcon(tag)}
                                </div>
                              ))}
